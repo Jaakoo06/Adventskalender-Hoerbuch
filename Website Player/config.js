@@ -1,1 +1,0 @@
-window.BOOK={title:'Winterlicht im Tannendgrund',start:'2026-12-01',preview:false,chapters:Array.from({length:24},(_,i)=>({title:'Kapitel '+(i+1),src:'audio/kapitel'+String(i+1).padStart(2,'0')+'.mp3'}))};
