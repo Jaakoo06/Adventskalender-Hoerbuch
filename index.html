@@ -1008,6 +1008,8 @@
 
                 await a.play();
 
+                updateMediaSession();
+
                 $('status').textContent = '';
 
             } catch (e) {
@@ -1146,20 +1148,15 @@
 
             $('play').textContent = 'Ⅱ';
 
-            $('play').setAttribute(
-                'aria-label',
-                'Pause'
-            );
+            $('play').setAttribute('aria-label', 'Pause');
 
-            if ('mediaSession' in navigator) {
-
-                navigator.mediaSession.playbackState =
-                    'playing';
-
-            }
+            updateMediaSession();
 
         };
 
+        // Medieninformationen bei laufender Wiedergabe aktualisieren
+
+        a.addEventListener('playing', updateMediaSession);
 
         // Wiedergabe pausiert
 
