@@ -957,6 +957,44 @@
 
         }
 
+            /* ========================================
+               SPERRBILDSCHIRM – MEDIENINFORMATIONEN
+            ======================================== */
+            
+            function updateMediaSession() {
+            
+                if (
+                    !('mediaSession' in navigator) ||
+                    !('MediaMetadata' in window)
+                ) return;
+            
+                navigator.mediaSession.metadata = new MediaMetadata({
+            
+                    title: C.title,
+            
+                    artist: C.chapters[index].title,
+            
+                    album: C.title,
+            
+                    artwork: [
+                        {
+                            src: new URL('icon192.png', document.baseURI).href,
+                            sizes: '192x192',
+                            type: 'image/png'
+                        },
+                        {
+                            src: new URL('icon.png', document.baseURI).href,
+                            sizes: '512x512',
+                            type: 'image/png'
+                        }
+                    ]
+            
+                });
+            
+                navigator.mediaSession.playbackState =
+                    a.paused ? 'paused' : 'playing';
+            
+            }
 
         /* ========================================
            WIEDERGABE STARTEN – ÜBERARBEITET
